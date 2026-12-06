@@ -576,6 +576,10 @@ textarea {
   field-sizing: content;
 }
 
+input.input-short {
+  max-width: 12rem;
+}
+
 input:focus,
 textarea:focus,
 select:focus {

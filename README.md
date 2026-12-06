@@ -132,7 +132,7 @@ With `NOTIFY_EMAIL` set, every **Send** (and every later **Send again**) e-mails
 ## Changing texts or questions
 
 - All wording, both languages: `assets/content.js`.
-- Questions: the `FORM` list at the top of the same file (types: `yesno`, `radio`, `checkbox`, `textarea`, `fields`, `photos`; `showIf` shows a question only after a given answer). A new question needs a key in `FORM` plus its texts (`q.<key>`, options `o.<key>.<value>`) in both languages.
+- Questions: the `FORM` list at the top of the same file (types: `yesno`, `radio`, `checkbox`, `textarea`, `text` (one short line), `fields`, `photos`; `showIf` shows a question only after a given answer). A new question needs a key in `FORM` plus its texts (`q.<key>`, options `o.<key>.<value>`) in both languages.
 - After changing the site files, commit and push – GitHub Pages republishes automatically.
 
 ## Security notes

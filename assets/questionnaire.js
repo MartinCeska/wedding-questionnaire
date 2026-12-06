@@ -178,6 +178,21 @@
       case 'textarea':
         body = [h('label', { class: 'q-label', for: 'f-' + item.key }, t('q.' + item.key)), textarea(item.key)];
         break;
+      case 'text':
+        body = [
+          h('label', { class: 'q-label', for: 'f-' + item.key }, t('q.' + item.key)),
+          h('input', {
+            type: 'text',
+            id: 'f-' + item.key,
+            name: item.key,
+            maxlength: 300,
+            inputmode: item.inputmode,
+            class: item.short ? 'input-short' : null,
+            placeholder: t('ui.answerPlaceholder'),
+            value: state.answers[item.key] || '',
+          }),
+        ];
+        break;
       case 'fields':
         body = h('fieldset', { class: 'q-fields' },
           h('legend', { class: 'q-label' }, t('q.' + item.key)),

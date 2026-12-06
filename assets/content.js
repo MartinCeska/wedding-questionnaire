@@ -13,7 +13,8 @@
   /* ------------------------------------------------------------------ */
   /* Questionnaire structure                                             */
   /* ------------------------------------------------------------------ */
-  // type:  yesno | radio | checkbox | textarea | fields | photos
+  // type:  yesno | radio | checkbox | textarea | text | fields | photos
+  //        (text = one short line; inputmode: 'numeric' brings up a number keypad on phones, short: true makes it narrow)
   // other: answer key of the free-text field shown when the "other" option is picked
   // showIf: [answerKey, value] – the question is shown only when that answer has that value
   const FORM = [
@@ -59,6 +60,14 @@
       ],
     },
     {
+      id: 'tradition',
+      items: [
+        { key: 'tossBouquet', type: 'yesno' },
+        { key: 'petals', type: 'yesno' },
+        { key: 'petalGuests', type: 'text', inputmode: 'numeric', short: true, showIf: ['petals', 'yes'] },
+      ],
+    },
+    {
       id: 'style',
       items: [
         { key: 'floralStyle', type: 'checkbox', options: ['romantic', 'natural', 'elegant', 'bold', 'other'], other: 'floralStyleOther' },
@@ -81,6 +90,13 @@
         { key: 'archFlowers', type: 'yesno', showIf: ['arch', 'yes'] },
         { key: 'aisle', type: 'yesno' },
         { key: 'officiantTable', type: 'yesno' },
+      ],
+    },
+    {
+      id: 'decor',
+      items: [
+        { key: 'carDecor', type: 'yesno' },
+        { key: 'carDecorDetails', type: 'textarea', showIf: ['carDecor', 'yes'] },
       ],
     },
   ];
@@ -151,6 +167,11 @@
     'q.bridesmaids': 'Will you have bridesmaids at the wedding?',
     'q.bridesmaidsFlowers': 'Do you have an idea about their flowers (e.g. hair wreaths, small bouquets, flower petals in a basket)?',
 
+    's.tradition': 'Bouquet Toss',
+    'q.tossBouquet': 'Would you like a separate bouquet for the bouquet toss?',
+    'q.petals': 'Would you like rose petals for your guests to toss as you walk out between them?',
+    'q.petalGuests': 'How many guests will take part?',
+
     's.style': 'Atmosphere and Style of the Wedding',
     'q.floralStyle': 'What style of floral decorations do you prefer?',
     'o.floralStyle.romantic': 'Soft and romantic',
@@ -179,6 +200,10 @@
     'q.archFlowers': 'Would you like to decorate the arch with flowers?',
     'q.aisle': 'Would you like floral decorations for the wedding aisle (on the sides of the chairs or along the aisle on the ground)?',
     'q.officiantTable': 'Would you like to have the officiant’s table decorated with flowers too?',
+
+    's.decor': 'Additional Decorations',
+    'q.carDecor': 'Would you like the cars decorated as well?',
+    'q.carDecorDetails': 'More details (e.g. number of cars, what you have in mind)',
 
     'thanks.text': 'Thank you for taking the time to fill in our questionnaire and share your ideas with us. Your answers will help us prepare an initial proposal for your wedding flowers. We look forward to bringing your floral vision to life and creating something beautiful together for your special day.',
 
@@ -344,6 +369,11 @@
     'q.bridesmaids': 'Budete mít na svatbě družičky?',
     'q.bridesmaidsFlowers': 'Máte představu o jejich květinách (např. věnečky do vlasů, malé kytičky, okvětní lístky v košíčku)?',
 
+    's.tradition': 'Tradice',
+    'q.tossBouquet': 'Přejete si samostatnou květinu na házecí tradici?',
+    'q.petals': 'Budete chtít okvětní lístky růží pro průchod špalírem?',
+    'q.petalGuests': 'Kolik svatebčanů se zúčastní?',
+
     's.style': 'Atmosféra a styl svatby',
     'q.floralStyle': 'Jaký styl květinové výzdoby preferujete?',
     'o.floralStyle.romantic': 'Jemný a romantický',
@@ -372,6 +402,10 @@
     'q.archFlowers': 'Přejete si oblouk ozdobit květinami?',
     'q.aisle': 'Přejete si květinovou výzdobu uličky (na bocích židlí nebo podél uličky na zemi)?',
     'q.officiantTable': 'Přejete si ozdobit květinami také stolek oddávajícího?',
+
+    's.decor': 'Další výzdoba',
+    'q.carDecor': 'Budete chtít ozdobit také auta?',
+    'q.carDecorDetails': 'Další podrobnosti (např. počet aut, vaše představa o výzdobě)',
 
     'thanks.text': 'Děkujeme, že jste si udělali čas na vyplnění našeho dotazníku a podělili se s námi o své nápady. Vaše odpovědi nám pomohou připravit první návrh květin pro vaši svatbu. Těšíme se, až vaše květinové představy proměníme ve skutečnost a společně vytvoříme něco krásného pro váš výjimečný den.',
 
