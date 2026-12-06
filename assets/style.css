@@ -866,6 +866,36 @@ select:focus {
   gap: 0 18px;
 }
 
+/* Wedding date: dd/mm/yyyy text + calendar button; the browser's own date input only supplies the picker. */
+.date-field {
+  position: relative;
+  display: flex;
+  gap: 8px;
+}
+
+.date-field input[type='text'] {
+  flex: 1;
+  min-width: 0;
+}
+
+.date-field .date-pick {
+  flex: none;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+}
+
+.date-field input.date-native {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media (min-width: 720px) {
   .field-grid {
     grid-template-columns: 1fr 1fr;

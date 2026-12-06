@@ -215,12 +215,79 @@
     return h('div', { class: 'field-grid' },
       field('couple', t('admin.field.couple'),
         h('input', { type: 'text', id: 'm-couple', name: 'couple', required: true, maxlength: 200, placeholder: t('admin.field.couplePlaceholder'), value: d.couple || '' })),
-      field('weddingDate', t('admin.field.weddingDate'), h('input', { type: 'date', id: 'm-weddingDate', name: 'weddingDate', value: d.weddingDate || '' })),
+      field('weddingDate', t('admin.field.weddingDate'), dateInput(d)),
       field('venue', t('admin.field.venue'), h('input', { type: 'text', id: 'm-venue', name: 'venue', maxlength: 300, value: d.venue || '' })),
       field('contact', t('admin.field.contact'), h('input', { type: 'text', id: 'm-contact', name: 'contact', maxlength: 300, value: d.contact || '' })),
       field('lang', t('admin.field.lang'),
         h('select', { id: 'm-lang', name: 'lang' }, ['cs', 'en'].map((l) => h('option', { value: l, selected: d.lang === l }, t('admin.lang.' + l))))),
       field('note', t('admin.field.note'), h('textarea', { id: 'm-note', name: 'note', rows: 2, maxlength: 3000, value: d.note || '' }), true));
+  }
+
+  /*
+   * Wedding date typed as dd/mm/yyyy, plus a calendar button. (A plain date input shows the
+   * browser's own format – often the US mm/dd/yyyy – and a page can't change that.)
+   * d.weddingDate stays yyyy-mm-dd, as the backend expects.
+   */
+  const isoToDmy = (iso) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+  };
+  const dmyToIso = (text) => {
+    const m = /^\s*(\d{1,2})\s*[/.\-]\s*(\d{1,2})\s*[/.\-]\s*(\d{4})\s*$/.exec(text || ''); // also 12.6.2027, 12. 6. 2027
+    if (!m) return null;
+    const day = +m[1];
+    const month = +m[2];
+    const year = +m[3];
+    const check = new Date(Date.UTC(year, month - 1, day));
+    if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return null;
+    return year + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+  };
+
+  function dateInput(d) {
+    // Neither input has a name, so the form's generic oninput leaves d.weddingDate to the handlers below.
+    const text = h('input', {
+      type: 'text',
+      id: 'm-weddingDate',
+      inputmode: 'numeric',
+      autocomplete: 'off',
+      placeholder: t('admin.field.datePlaceholder'),
+      value: isoToDmy(d.weddingDate),
+    });
+    const picker = h('input', { type: 'date', class: 'date-native', tabindex: '-1', 'aria-hidden': 'true', value: d.weddingDate || '' });
+    text.addEventListener('input', () => {
+      const raw = text.value.trim();
+      const iso = raw ? dmyToIso(raw) : '';
+      text.setCustomValidity(iso === null ? t('admin.field.dateInvalid') : ''); // blocks saving until fixed
+      if (iso !== null) {
+        d.weddingDate = iso;
+        picker.value = iso;
+      }
+    });
+    text.addEventListener('blur', () => {
+      const iso = dmyToIso(text.value);
+      if (iso) text.value = isoToDmy(iso); // 1.6.2027 → 01/06/2027
+    });
+    picker.addEventListener('change', () => {
+      d.weddingDate = picker.value;
+      text.value = isoToDmy(picker.value);
+      text.setCustomValidity('');
+    });
+    const icon = h('span', { class: 'date-pick-icon', 'aria-hidden': 'true' });
+    icon.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+    const button = h('button', {
+      type: 'button',
+      class: 'btn btn-secondary date-pick',
+      'aria-label': t('admin.field.pickDate'),
+      title: t('admin.field.pickDate'),
+      onclick: () => {
+        try {
+          picker.showPicker();
+        } catch (e) {
+          text.focus(); // very old browser: typing still works
+        }
+      },
+    }, icon);
+    return h('div', { class: 'date-field' }, text, button, picker);
   }
 
   function renderNewCard() {
