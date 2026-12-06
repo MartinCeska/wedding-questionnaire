@@ -170,7 +170,7 @@
     's.tradition': 'Bouquet Toss',
     'q.tossBouquet': 'Would you like a separate bouquet for the bouquet toss?',
     'q.petals': 'Would you like rose petals for your guests to toss as you walk out between them?',
-    'q.petalGuests': 'How many guests will take part?',
+    'q.petalGuests': 'How many petal cones should we prepare?',
 
     's.style': 'Atmosphere and Style of the Wedding',
     'q.floralStyle': 'What style of floral decorations do you prefer?',
@@ -372,7 +372,7 @@
     's.tradition': 'Tradice',
     'q.tossBouquet': 'Přejete si samostatnou květinu na házecí tradici?',
     'q.petals': 'Budete chtít okvětní lístky růží pro průchod špalírem?',
-    'q.petalGuests': 'Kolik svatebčanů se zúčastní?',
+    'q.petalGuests': 'Kolik kornoutů máme připravit?',
 
     's.style': 'Atmosféra a styl svatby',
     'q.floralStyle': 'Jaký styl květinové výzdoby preferujete?',
